@@ -1,14 +1,17 @@
+import "dotenv/config";
 import dotenv from 'dotenv';
 dotenv.config();
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import connectDB from './db/connect';
 import authRoutes from './routes/authRoutes';
+import submissionRoutes from "./routes/submissionRoutes";
 const app = express();
 const PORT = 5000;
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/submissions', submissionRoutes);
 connectDB();
 
 

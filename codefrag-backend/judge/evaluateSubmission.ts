@@ -26,6 +26,7 @@ export async function evaluateSubmission(
         expectedOutput: testcase.expectedOutput,
       });
     } catch (error) {
+      console.error("Error occurred while evaluating submission:", error);
       results.push({
         passed: false,
         actualOutput: "",
