@@ -91,10 +91,10 @@ export const refresh = async (req: Request, res: Response) => {
     if (!result.success) {
       return res.status(400).json({
         message: "Invalid request body",
-        errors: result.error.flatten(),
+        errors: result.error.issues,
       });
     }
-    const { refreshToken } = req.body;
+    const { refreshToken } = result.data;
     const userId = verifyRefreshToken(refreshToken);
     if (!userId) {
       return res.status(401).json({
