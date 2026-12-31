@@ -18,3 +18,6 @@ export const LoginSchema = z.object({
     .string()
     .min(6, { message: "Password must be at least 6 characters" }),
 });
+export const RefreshSchema = z.object({
+  refreshToken: z.string().nonempty("Refresh token is required"),
+});
