@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import {apiFetch} from "@/lib/api";
 
 export default function Home() {
   const [status, setStatus] = useState('Loading...');
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/health')
-      .then((res) => res.json())
+    apiFetch('/api/health')
       .then((data) => setStatus(data.message))
       .catch(() => setStatus('Could not reach backend'));
   }, []);
