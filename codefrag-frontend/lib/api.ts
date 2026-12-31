@@ -2,7 +2,9 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
   const url = `${baseUrl}${path}`;
   const headers = new Headers(options.headers);
-  headers.set("Content-Type", "application/json");
+  if (options.body) {
+    headers.set("Content-Type", "application/json");
+  }
   let token: string | null = null;
   if (typeof window !== "undefined") {
     token = localStorage.getItem("accessToken");
@@ -14,9 +16,9 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
     ...options,
     headers,
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(data.message || "API request failed");
+    throw new Error(data?.message || "API request failed");
   }
   return data;
 }
